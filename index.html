@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MukamGhor - Premium Store</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+
+<style>
+body {
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  color: white;
+  background: linear-gradient(270deg, #667eea, #764ba2, #ff7a18, #ffb347);
+  background-size: 800% 800%;
+  animation: gradientBG 20s ease infinite;
+  overflow-x: hidden;
+}
+
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.glow-btn {
+  background: linear-gradient(45deg, #0f172a, #0a1530);
+  box-shadow: 0 0 15px rgba(14, 25, 37, 0.6);
+  transition: 0.3s;
+  color: black;
+}
+.glow-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(15, 29, 77, 0.9);
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-scroll {
+  display: inline-flex;
+  animation: scroll 20s linear infinite;
+}
+
+.floating {
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  0%,100% {transform: translateY(0);}
+  50% {transform: translateY(-20px);}
+}
+
+.product-card {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 12px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.product-card:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+.category-card {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 12px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+.category-card:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 8px;
+  font-size: 10px;
+  border-radius: 20px;
+  color: white;
+  font-weight: bold;
+  z-index: 10;
+}
+.flash {background: #ff4b2b;}
+.hot {background: #ff0080;}
+.bogo {background: #00c853;}
+.limited {background: #00c853;}
+
+.cat-btn {
+  padding: 6px 16px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.15);
+  color: white;
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+.cat-btn:hover {
+   background: linear-gradient(45deg, #0f172a, #0a1530);
+}
+
+.small-card {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: 0.3s;
+}
+.small-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.category-btn {
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.15);
+  color: white;
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+  cursor: pointer;
+}
+.category-btn:hover {
+  background: linear-gradient(45deg, #0f172a, #0a1530);
+}
+.category-btn.active {
+   background: linear-gradient(45deg, #0f172a, #0a1530);
+}
+
+#heroCard {
+  transition: transform 0.1s;
+  transform-style: preserve-3d;
+}
+
+/* Sidebar styles */
+#sidebar {
+  transition: transform 0.3s ease-in-out;
+  z-index: 1000;
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  width: 280px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border-right: 1px solid rgba(255,255,255,0.2);
+  transform: translateX(0);
+}
+
+#sidebar.closed {
+  transform: translateX(-100%);
+}
+
+#sidebarToggle {
+  position: fixed;
+  left: 290px;
+  top: 100px;
+  z-index: 1001;
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: white;
+}
+
+#sidebarToggle:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+#sidebarToggle.closed {
+  left: 20px;
+}
+
+#sidebarToggle i {
+  transition: transform 0.3s ease;
+}
+
+#sidebarToggle.closed i {
+  transform: rotate(180deg);
+}
+
+/* Main content wrapper */
+.main-wrapper {
+  transition: padding-left 0.3s ease-in-out;
+  padding-left: 280px;
+  width: 100%;
+}
+
+.main-wrapper.sidebar-closed {
+  padding-left: 0;
+}
+
+/* Mobile styles */
+@media (max-width: 1024px) {
+  #sidebar {
+    transform: translateX(-100%);
+    box-shadow: 2px 0 20px rgba(0,0,0,0.3);
+  }
+  
+  #sidebar.mobile-open {
+    transform: translateX(0);
+  }
+  
+  #sidebarToggle {
+    display: none;
+  }
+  
+  .main-wrapper {
+    padding-left: 0;
+  }
+  
+  .mobile-menu-btn {
+    display: flex !important;
+  }
+}
+
+.mobile-menu-btn {
+  display: none;
+  position: fixed;
+  left: 20px;
+  top: 90px;
+  z-index: 1001;
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: white;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(5px);
+  z-index: 999;
+}
+
+.overlay.show {
+  display: block;
+}
+</style>
+</head>
+
+<body>
+<!-- Mobile Menu Button -->
+<button class="mobile-menu-btn" onclick="toggleMobileSidebar()">
+  <i class="fa-solid fa-bars"></i>
+</button>
+
+<!-- Overlay for mobile -->
+<div id="overlay" class="overlay" onclick="toggleMobileSidebar()"></div>
+
+<!-- Sidebar Toggle Button (Desktop) -->
+<button id="sidebarToggle" onclick="toggleSidebar()" class="hidden lg:flex">
+  <i class="fa-solid fa-chevron-left"></i>
+</button>
+
+<!-- Sidebar -->
+<aside id="sidebar" class="p-6 overflow-y-auto">
+  <div class="flex justify-between items-center mb-6">
+    <h3 class="text-xl font-bold text-white">Categories</h3>
+    <button onclick="toggleMobileSidebar()" class="lg:hidden text-white hover:bg-white/20 rounded-full p-2">
+      <i class="fa-solid fa-times"></i>
+    </button>
+  </div>
+
+  <ul class="space-y-3">
+    <li class="group relative">
+      <button class="flex items-center justify-between w-full text-white font-semibold py-2 px-4 rounded-lg hover:bg-white/20 transition">
+        Electronics
+        <span class="ml-2 transform group-hover:rotate-90 transition">&#9654;</span>
+      </button>
+      <ul class="ml-4 mt-2 space-y-2 max-h-0 overflow-hidden transition-all duration-300 group-hover:max-h-40">
+        <li><a href="#" class="block py-1 px-2 rounded hover:bg-white/20 transition">Smartphones</a></li>
+        <li><a href="#" class="block py-1 px-2 rounded hover:bg-white/20 transition">Laptops</a></li>
+        <li><a href="#" class="block py-1 px-2 rounded hover:bg-white/20 transition">Headphones</a></li>
+      </ul>
+    </li>
+
+    <li class="group relative">
+      <button class="flex items-center justify-between w-full text-white font-semibold py-2 px-4 rounded-lg hover:bg-white/20 transition">
+        Fashion
+        <span class="ml-2 transform group-hover:rotate-90 transition">&#9654;</span>
+      </button>
+      <ul class="ml-4 mt-2 space-y-2 max-h-0 overflow-hidden transition-all duration-300 group-hover:max-h-40">
+        <li><a href="#" class="block py-1 px-2 rounded hover:bg-white/20 transition">Sneakers</a></li>
+        <li><a href="#" class="block py-1 px-2 rounded hover:bg-white/20 transition">Jackets</a></li>
+        <li><a href="#" class="block py-1 px-2 rounded hover:bg-white/20 transition">Accessories</a></li>
+      </ul>
+    </li>
+
+    <li class="group relative">
+      <button class="flex items-center justify-between w-full text-white font-semibold py-2 px-4 rounded-lg hover:bg-white/20 transition">
+        Beauty & Personal Care
+        <span class="ml-2 transform group-hover:rotate-90 transition">&#9654;</span>
+      </button>
+      <ul class="ml-4 mt-2 space-y-2 max-h-0 overflow-hidden transition-all duration-300 group-hover:max-h-40">
+        <li><a href="#" class="block py-1 px-2 rounded hover:bg-white/20 transition">Skincare</a></li>
+        <li><a href="#" class="block py-1 px-2 rounded hover:bg-white/20 transition">Haircare</a></li>
+        <li><a href="#" class="block py-1 px-2 rounded hover:bg-white/20 transition">Fragrances</a></li>
+      </ul>
+    </li>
+
+    <li class="group relative">
+      <button class="flex items-center justify-between w-full text-white font-semibold py-2 px-4 rounded-lg hover:bg-white/20 transition">
+        Home & Kitchen
+        <span class="ml-2 transform group-hover:rotate-90 transition">&#9654;</span>
+      </button>
+      <ul class="ml-4 mt-2 space-y-2 max-h-0 overflow-hidden transition-all duration-300 group-hover:max-h-40">
+        <li><a href="#" class="block py-1 px-2 rounded hover:bg-white/20 transition">Furniture</a></li>
+        <li><a href="#" class="block py-1 px-2 rounded hover:bg-white/20 transition">Decor</a></li>
+        <li><a href="#" class="block py-1 px-2 rounded hover:bg-white/20 transition">Lighting</a></li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="mt-8 pt-6 border-t border-white/20">
+    <h4 class="font-semibold mb-4">Filter by Price</h4>
+    <div class="space-y-2">
+      <label class="flex items-center space-x-2 text-sm">
+        <input type="checkbox" class="rounded bg-white/20 border-white/30">
+        <span>Under $50</span>
+      </label>
+      <label class="flex items-center space-x-2 text-sm">
+        <input type="checkbox" class="rounded bg-white/20 border-white/30">
+        <span>$50 - $100</span>
+      </label>
+      <label class="flex items-center space-x-2 text-sm">
+        <input type="checkbox" class="rounded bg-white/20 border-white/30">
+        <span>$100 - $500</span>
+      </label>
+      <label class="flex items-center space-x-2 text-sm">
+        <input type="checkbox" class="rounded bg-white/20 border-white/30">
+        <span>$500+</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="mt-8 pt-6 border-t border-white/20">
+    <h4 class="font-semibold mb-4">Rating</h4>
+    <div class="space-y-2">
+      <label class="flex items-center space-x-2 text-sm">
+        <input type="checkbox" class="rounded bg-white/20 border-white/30">
+        <span>⭐⭐⭐⭐⭐ (4.5+)</span>
+      </label>
+      <label class="flex items-center space-x-2 text-sm">
+        <input type="checkbox" class="rounded bg-white/20 border-white/30">
+        <span>⭐⭐⭐⭐ (4.0+)</span>
+      </label>
+      <label class="flex items-center space-x-2 text-sm">
+        <input type="checkbox" class="rounded bg-white/20 border-white/30">
+        <span>⭐⭐⭐ (3.0+)</span>
+      </label>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT WRAPPER -->
+<div id="mainWrapper" class="main-wrapper">
+  <!-- NAVBAR -->
+  <header class="glass fixed top-0 left-0 w-full z-30">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold ml-12 lg:ml-0">Mukam/\Ghor</h1>
+      <nav class="hidden md:flex space-x-6">
+        <a href="#products" class="hover:text-yellow-300">Products</a>
+        <a href="#reviews" class="hover:text-yellow-300">Reviews</a>
+        <a href="#footer" class="hover:text-yellow-300">Contact</a>
+      </nav>
+      <button onclick="openCart()" class="relative">
+        <i class="fa-solid fa-cart-shopping text-2xl"></i>
+        <span id="cart-count" class="absolute -top-2 -right-3 bg-red-500 text-xs px-2 rounded-full">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-[#0f172a] via-[#111827] to-[#1e293b] text-white pt-20">
+    <div class="absolute -top-40 -left-40 w-[500px] h-[500px] bg-indigo-600 opacity-20 blur-[150px] rounded-full"></div>
+    <div class="absolute -bottom-40 -right-40 w-[500px] h-[500px] bg-pink-600 opacity-20 blur-[150px] rounded-full"></div>
+
+    <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center relative z-10">
+      <div>
+        <span class="px-4 py-1 text-sm bg-white/10 rounded-full backdrop-blur-md border border-white/20">
+          🔥 Limited Time Flash Sale
+        </span>
+
+        <h1 class="text-5xl md:text-6xl font-bold leading-tight mt-6">
+          Shop Smarter. <br>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-pink-500">
+            Live Better.
+          </span>
+        </h1>
+
+        <p class="mt-6 text-lg text-gray-300 max-w-xl">
+          Discover premium products with exclusive deals, lightning-fast delivery, 
+          and a seamless modern shopping experience.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-4">
+          <button class="px-8 py-4 rounded-xl bg-gradient-to-r from-orange-500 to-pink-500 font-semibold shadow-lg hover:scale-105 transition">
+            Start Shopping
+          </button>
+          <button class="px-8 py-4 rounded-xl border border-white/30 hover:bg-white/10 transition">
+            Browse Categories
+          </button>
+        </div>
+
+        <div class="mt-10 flex items-center gap-8 text-sm text-gray-400">
+          <div>⭐ 4.9/5 Rating</div>
+          <div>🚚 Free Shipping</div>
+          <div>🔒 Secure Checkout</div>
+        </div>
+      </div>
+
+      <div class="relative flex justify-center">
+        <img id="heroCard" src="https://images.unsplash.com/photo-1607083206869-4c7672e72a8a?w=450" 
+             class="w-[450px] rounded-3xl shadow-2xl relative z-10 hover:scale-105 transition duration-500"
+             alt="Featured Product">
+
+        <div class="absolute top-10 -left-10 bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/20 shadow-xl floating">
+          <p class="text-sm">⚡ 70% OFF</p>
+        </div>
+
+        <div class="absolute bottom-10 -right-10 bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/20 shadow-xl floating" style="animation-delay: 2s">
+          <p class="text-sm">🔥 Trending Now</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-0 left-0 w-full border-t border-white/10 bg-white/5 backdrop-blur-md">
+      <div class="container mx-auto px-6 py-6 grid grid-cols-3 text-center text-sm text-gray-300">
+        <div>
+          <h3 class="text-2xl font-bold text-white" id="users">12K+</h3>
+          Happy Customers
+        </div>
+        <div>
+          <h3 class="text-2xl font-bold text-white" id="products-count">850+</h3>
+          Premium Products
+        </div>
+        <div>
+          <h3 class="text-2xl font-bold text-white" id="orders">24/7</h3>
+          Customer Support
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section id="products" class="container mx-auto px-6 py-16">
+    <h2 class="text-3xl font-bold mb-10 text-center">Featured Products</h2>
+    <div id="product-grid" class="grid md:grid-cols-4 gap-8"></div>
+  </section>
+
+  <!-- ALL PRODUCTS SECTION -->
+  <section class="py-20 bg-gradient-to-br from-[#0f172a] via-[#111827] to-[#1e293b] text-white">
+    <div class="container mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-12 gap-4">
+        <h1 class="text-4xl md:text-5xl font-bold">Shop by Category</h1>
+
+        <div class="flex gap-4 flex-wrap">
+          <input type="text" id="searchInput" placeholder="Search products..." 
+                 class="px-4 py-2 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 focus:outline-none w-full md:w-80 placeholder-white/70">
+
+          <select id="sortSelect" class="px-4 py-2 rounded-xl bg-white/10 border border-white/20 backdrop-blur-md text-white">
+            <option value="default" class="bg-gray-800">Sort By</option>
+            <option value="low" class="bg-gray-800">Price: Low to High</option>
+            <option value="high" class="bg-gray-800">Price: High to Low</option>
+            <option value="rating" class="bg-gray-800">Top Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-4 mb-12">
+        <button class="category-btn active" onclick="filterProducts('all', this)">All</button>
+        <button class="category-btn" onclick="filterProducts('electronics', this)">Electronics</button>
+        <button class="category-btn" onclick="filterProducts('fashion', this)">Fashion</button>
+        <button class="category-btn" onclick="filterProducts('sports', this)">Sports</button>
+        <button class="category-btn" onclick="filterProducts('home', this)">Home</button>
+      </div>
+
+      <div id="allProductGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6"></div>
+      <p id="product-count" class="text-center mt-4 text-gray-400"></p>
+
+      <div class="flex justify-center mt-12 gap-4">
+        <button class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 transition">Prev</button>
+        <button class="px-4 py-2 rounded-xl bg-white/20 hover:bg-white/30 transition">1</button>
+        <button class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 transition">2</button>
+        <button class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 transition">3</button>
+        <button class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 transition">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEST SELLERS SECTION -->
+  <section class="py-20 bg-gradient-to-br from-[#111827] to-[#1e293b] text-white">
+    <div class="container mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-12 gap-4">
+        <h2 class="text-4xl font-bold text-white">
+          Best Sellers <span class="text-pink-500">in Beauty & Personal Care</span>
+        </h2>
+        <p class="text-gray-400 max-w-md">
+          Discover our most loved products in skincare, haircare, and personal care!
+        </p>
+      </div>
+      
+      <div id="beautyGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- DEALS ON TOP CATEGORIES -->
+  <section class="py-20 bg-gradient-to-br from-[#111827] to-[#1e293b] text-white">
+    <div class="container mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-12 gap-4">
+        <h2 class="text-4xl font-bold text-white">Deals on Top Categories</h2>
+        <p class="text-gray-400 max-w-md">Grab the hottest deals in your favorite categories!</p>
+      </div>
+      
+      <div id="topCategoriesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- CUSTOMER REVIEWS -->
+  <section id="reviews" class="container mx-auto px-6 py-16">
+    <h2 class="text-3xl font-bold text-center mb-10">Customer Reviews</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="glass p-6 rounded-2xl">
+        <p>⭐⭐⭐⭐⭐</p>
+        <p>"Amazing premium experience!"</p>
+      </div>
+      <div class="glass p-6 rounded-2xl">
+        <p>⭐⭐⭐⭐⭐</p>
+        <p>"UI feels futuristic and smooth."</p>
+      </div>
+      <div class="glass p-6 rounded-2xl">
+        <p>⭐⭐⭐⭐</p>
+        <p>"Beautiful design and fast checkout."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNER SECTION -->
+  <section id="partners" class="relative py-24 overflow-hidden">
+    <div class="absolute top-0 left-0 w-96 h-96 bg-purple-500 opacity-30 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-pink-500 opacity-30 rounded-full blur-3xl"></div>
+
+    <div class="relative container mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold mb-4 text-white">Trusted By Global Brands</h2>
+        <p class="text-white/70 max-w-2xl mx-auto">
+          We collaborate with industry-leading brands to deliver premium shopping experiences worldwide.
+        </p>
+      </div>
+
+      <div class="glass rounded-3xl p-12 overflow-hidden">
+        <div class="relative overflow-hidden">
+          <div class="flex space-x-16 animate-scroll whitespace-nowrap">
+            <i class="fa-brands fa-apple text-5xl text-white opacity-80 hover:opacity-100 hover:scale-110 transition"></i>
+            <i class="fa-brands fa-amazon text-5xl text-white opacity-80 hover:opacity-100 hover:scale-110 transition"></i>
+            <i class="fa-brands fa-google text-5xl text-white opacity-80 hover:opacity-100 hover:scale-110 transition"></i>
+            <i class="fa-brands fa-microsoft text-5xl text-white opacity-80 hover:opacity-100 hover:scale-110 transition"></i>
+            <i class="fa-brands fa-cc-visa text-5xl text-white opacity-80 hover:opacity-100 hover:scale-110 transition"></i>
+            <i class="fa-brands fa-cc-mastercard text-5xl text-white opacity-80 hover:opacity-100 hover:scale-110 transition"></i>
+            <i class="fa-brands fa-apple text-5xl text-white opacity-80 hover:opacity-100 hover:scale-110 transition"></i>
+            <i class="fa-brands fa-amazon text-5xl text-white opacity-80 hover:opacity-100 hover:scale-110 transition"></i>
+            <i class="fa-brands fa-google text-5xl text-white opacity-80 hover:opacity-100 hover:scale-110 transition"></i>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-4 gap-8 mt-16 text-center text-white">
+          <div><h3 class="text-3xl font-bold">250+</h3><p class="opacity-70">Global Partners</p></div>
+          <div><h3 class="text-3xl font-bold">1M+</h3><p class="opacity-70">Products Sold</p></div>
+          <div><h3 class="text-3xl font-bold">98%</h3><p class="opacity-70">Customer Satisfaction</p></div>
+          <div><h3 class="text-3xl font-bold">45+</h3><p class="opacity-70">Countries Served</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer" class="relative mt-32">
+    <div class="absolute -top-20 left-10 w-72 h-72 bg-purple-500 opacity-30 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-20 right-10 w-72 h-72 bg-pink-500 opacity-30 rounded-full blur-3xl"></div>
+
+    <div class="relative glass px-10 py-16 rounded-t-3xl">
+      <div class="container mx-auto grid md:grid-cols-4 gap-12 text-white">
+        <div>
+          <h2 class="text-2xl font-bold mb-4">GlassMart</h2>
+          <p class="text-sm opacity-80 mb-6">Premium futuristic marketplace with glass UI experience.</p>
+          <div class="flex space-x-4 text-xl">
+            <a href="#" class="hover:text-yellow-300 transition"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" class="hover:text-yellow-300 transition"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="hover:text-yellow-300 transition"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="hover:text-yellow-300 transition"><i class="fa-brands fa-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-semibold mb-4">Company</h3>
+          <ul class="space-y-2 text-sm opacity-80">
+            <li><a href="#" class="hover:text-yellow-300 transition">About Us</a></li>
+            <li><a href="#" class="hover:text-yellow-300 transition">Careers</a></li>
+            <li><a href="#" class="hover:text-yellow-300 transition">Press</a></li>
+            <li><a href="#" class="hover:text-yellow-300 transition">Blog</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-semibold mb-4">Support</h3>
+          <ul class="space-y-2 text-sm opacity-80">
+            <li><a href="#" class="hover:text-yellow-300 transition">Help Center</a></li>
+            <li><a href="#" class="hover:text-yellow-300 transition">Shipping</a></li>
+            <li><a href="#" class="hover:text-yellow-300 transition">Returns</a></li>
+            <li><a href="#" class="hover:text-yellow-300 transition">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-semibold mb-4">Subscribe</h3>
+          <p class="text-sm opacity-80 mb-4">Get updates about new products & offers.</p>
+          <div class="flex">
+            <input type="email" placeholder="Your email"
+                   class="w-full px-4 py-2 rounded-l-xl bg-white/20 text-white placeholder-white/70 focus:outline-none">
+            <button class="glow-btn px-6 py-2 rounded-r-xl font-semibold">Join</button>
+          </div>
+          <div class="mt-6">
+            <h4 class="text-sm mb-2 opacity-80">We Accept</h4>
+            <div class="flex space-x-4 text-2xl">
+              <i class="fa-brands fa-cc-visa"></i>
+              <i class="fa-brands fa-cc-mastercard"></i>
+              <i class="fa-brands fa-cc-paypal"></i>
+              <i class="fa-brands fa-cc-apple-pay"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 border-t border-white/20 pt-6 text-center text-sm opacity-70">
+        © 2026 GlassMart. All rights reserved. Built with Premium Glass UI.
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- CART DRAWER -->
+<div id="cartDrawer" class="fixed right-0 top-0 w-96 h-full glass transform translate-x-full transition p-6 overflow-y-auto z-50">
+  <div class="flex justify-between mb-6">
+    <h3 class="text-xl font-bold">Your Cart</h3>
+    <button onclick="closeCart()">✕</button>
+  </div>
+  <ul id="cartItems" class="space-y-4"></ul>
+  <div class="mt-6 border-t border-white/20 pt-4">
+    <p class="font-bold text-lg">Total: $<span id="cartTotal">0</span></p>
+    <button class="glow-btn w-full py-3 mt-4 rounded">Checkout</button>
+  </div>
+</div>
+
+<script>
+// ==================== DATA ====================
+const featuredProducts = [
+  {id:1, name:"Smartphone", price:399, img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400"},
+  {id:2, name:"Laptop", price:899, img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400"},
+  {id:3, name:"Sneakers", price:120, img:"https://images.unsplash.com/photo-1519741497674-611481863552?w=400"},
+  {id:4, name:"Headphones", price:79, img:"https://images.unsplash.com/photo-1518441902112-7f7dba8e8b5f?w=400"}
+];
+
+const allProducts = [
+  {id:1, name:"iPhone 15", price:999, old:1099, cat:"electronics", rating:5, offer:"flash", img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400"},
+  {id:2, name:"Gaming Laptop", price:1299, old:1499, cat:"electronics", rating:4, offer:"hot", img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400"},
+  {id:3, name:"Wireless Headphones", price:199, old:249, cat:"electronics", rating:5, offer:"bogo", img:"https://images.unsplash.com/photo-1518441902112-7f7dba8e8b5f?w=400"},
+  {id:4, name:"Sneakers", price:120, old:180, cat:"fashion", rating:4, offer:"flash", img:"https://images.unsplash.com/photo-1519741497674-611481863552?w=400"},
+  {id:5, name:"Jacket", price:89, old:120, cat:"fashion", rating:4, offer:"hot", img:"https://images.unsplash.com/photo-1520975916090-3105956dac38?w=400"},
+  {id:6, name:"Football", price:60, old:90, cat:"sports", rating:4, offer:"bogo", img:"https://images.unsplash.com/photo-1508098682722-e99c643e7485?w=400"},
+  {id:7, name:"Yoga Mat", price:35, old:50, cat:"sports", rating:5, offer:"hot", img:"https://images.unsplash.com/photo-1571019613914-85f342c6a11e?w=400"},
+  {id:8, name:"Sofa", price:499, old:650, cat:"home", rating:4, offer:"flash", img:"https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400"},
+  {id:9, name:"Table Lamp", price:45, old:70, cat:"home", rating:4, offer:"limited", img:"https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=400"},
+  {id:10, name:"Smart Watch", price:299, old:350, cat:"electronics", rating:5, offer:"hot", img:"https://images.unsplash.com/photo-1511732351661-3b3bcb7d6d3f?w=400"}
+];
+
+const beautyProducts = [
+  {id:1, name:"Luxury Face Cream", price:49, old:69, rating:5, offer:"flash", img:"https://images.unsplash.com/photo-1596464716127-f2a82984de9d?w=400"},
+  {id:2, name:"Organic Shampoo", price:25, old:35, rating:4, offer:"hot", img:"https://images.unsplash.com/photo-1596464716127-f2a82984de9d?w=400"},
+  {id:3, name:"Lipstick Set", price:30, old:45, rating:5, offer:"bogo", img:"https://images.unsplash.com/photo-1596464716127-f2a82984de9d?w=400"},
+  {id:4, name:"Aromatherapy Oil", price:20, old:30, rating:4, offer:"flash", img:"https://images.unsplash.com/photo-1596464716127-f2a82984de9d?w=400"},
+  {id:5, name:"Perfume Spray", price:60, old:80, rating:5, offer:"hot", img:"https://images.unsplash.com/photo-1596464716127-f2a82984de9d?w=400"},
+  {id:6, name:"Face Mask Pack", price:15, old:25, rating:4, offer:"bogo", img:"https://images.unsplash.com/photo-1596464716127-f2a82984de9d?w=400"}
+];
+
+const topCategories = [
+  {id:1, name:"Electronics", img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400", deal:"flash", discount:30},
+  {id:2, name:"Fashion", img:"https://images.unsplash.com/photo-1519741497674-611481863552?w=400", deal:"hot", discount:25},
+  {id:3, name:"Home & Kitchen", img:"https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400", deal:"limited", discount:20},
+  {id:4, name:"Sports", img:"https://images.unsplash.com/photo-1508098682722-e99c643e7485?w=400", deal:"flash", discount:35},
+  {id:5, name:"Beauty & Personal Care", img:"https://images.unsplash.com/photo-1596464716127-f2a82984de9d?w=400", deal:"hot", discount:40}
+];
+
+let cart = [];
+let currentCategory = "all";
+
+// ==================== SIDEBAR FUNCTIONS ====================
+function toggleSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const toggleBtn = document.getElementById('sidebarToggle');
+  const mainWrapper = document.getElementById('mainWrapper');
+  
+  sidebar.classList.toggle('closed');
+  toggleBtn.classList.toggle('closed');
+  mainWrapper.classList.toggle('sidebar-closed');
+}
+
+function toggleMobileSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  
+  sidebar.classList.toggle('mobile-open');
+  overlay.classList.toggle('show');
+}
+
+// Close sidebar on escape key
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    
+    if (window.innerWidth <= 1024 && sidebar.classList.contains('mobile-open')) {
+      sidebar.classList.remove('mobile-open');
+      overlay.classList.remove('show');
+    }
+  }
+});
+
+// Handle window resize
+window.addEventListener('resize', function() {
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const mainWrapper = document.getElementById('mainWrapper');
+  const toggleBtn = document.getElementById('sidebarToggle');
+  
+  if (window.innerWidth > 1024) {
+    sidebar.classList.remove('mobile-open');
+    overlay.classList.remove('show');
+    // Reset desktop state
+    if (!sidebar.classList.contains('closed')) {
+      mainWrapper.classList.remove('sidebar-closed');
+      toggleBtn.classList.remove('closed');
+    }
+  }
+});
+
+// ==================== UTILITIES ====================
+function calculateDiscount(oldPrice, newPrice) {
+  return Math.round(((oldPrice - newPrice) / oldPrice) * 100);
+}
+
+function getOfferLabel(offer) {
+  switch(offer) {
+    case 'flash': return 'FLASH SALE';
+    case 'hot': return 'HOT';
+    case 'bogo': return 'BUY 1 GET 1';
+    case 'limited': return 'LIMITED';
+    default: return '';
+  }
+}
+
+// ==================== RENDERING FUNCTIONS ====================
+function renderFeaturedProducts() {
+  const grid = document.getElementById("product-grid");
+  if (!grid) return;
+  grid.innerHTML = "";
+  featuredProducts.forEach(p => {
+    grid.innerHTML += `
+      <div class="glass p-6 rounded-2xl text-center hover:scale-105 transition">
+        <img src="${p.img}" class="w-full h-40 object-cover rounded-lg mb-4" alt="${p.name}">
+        <h4 class="font-semibold text-lg mb-2">${p.name}</h4>
+        <p class="mb-3 text-yellow-300 font-bold">$${p.price}</p>
+        <button onclick="addToCart(${p.id})" class="glow-btn px-4 py-2 rounded-full w-full">
+          Add to Cart
+        </button>
+      </div>
+    `;
+  });
+}
+
+function renderAllProducts(list) {
+  const grid = document.getElementById("allProductGrid");
+  if (!grid) return;
+  grid.innerHTML = "";
+  const countEl = document.getElementById("product-count");
+  if (countEl) countEl.innerText = `(${list.length} items)`;
+
+  list.forEach(p => {
+    const discount = calculateDiscount(p.old, p.price);
+    grid.innerHTML += `
+      <div class="small-card p-4 rounded-xl text-white text-sm">
+        <img src="${p.img}" class="h-24 w-full object-cover rounded mb-3" alt="${p.name}">
+        <h4 class="font-semibold mb-1 truncate">${p.name}</h4>
+        <div class="text-yellow-300 mb-1">${"⭐".repeat(p.rating)}</div>
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-yellow-300">$${p.price}</span>
+          <span class="line-through text-white/60 text-xs">$${p.old}</span>
+          <span class="text-xs text-green-400">-${discount}%</span>
+        </div>
+        <button onclick="addToCart(${p.id})" class="mt-3 w-full py-1 rounded bg-gradient-to-r from-orange-500 to-yellow-500 text-black font-semibold text-xs">
+          Add
+        </button>
+      </div>
+    `;
+  });
+}
+
+function renderBeautyProducts(list) {
+  const grid = document.getElementById("beautyGrid");
+  if (!grid) return;
+  grid.innerHTML = "";
+  
+  list.forEach(p => {
+    const discount = calculateDiscount(p.old, p.price);
+    grid.innerHTML += `
+      <div class="product-card">
+        <div class="badge ${p.offer}">${getOfferLabel(p.offer)}</div>
+        <img src="${p.img}" class="w-full h-40 object-cover rounded mb-2" alt="${p.name}">
+        <h4 class="font-semibold">${p.name}</h4>
+        <div class="flex items-center gap-1 text-yellow-300 mt-1">
+          ${'⭐'.repeat(p.rating)}
+        </div>
+        <div class="flex gap-2 mt-1 items-center">
+          <span class="font-bold text-yellow-300">$${p.price}</span>
+          <span class="line-through text-white/60 text-xs">$${p.old}</span>
+          <span class="text-xs text-green-400">-${discount}%</span>
+        </div>
+        <button onclick="addToCart(${p.id})" class="mt-3 w-full py-1 rounded bg-gradient-to-r from-pink-500 to-orange-500 text-black font-semibold text-xs">
+          Add to Cart
+        </button>
+      </div>
+    `;
+  });
+}
+
+function renderTopCategories(list) {
+  const grid = document.getElementById("topCategoriesGrid");
+  if (!grid) return;
+  grid.innerHTML = "";
+  
+  list.forEach(c => {
+    grid.innerHTML += `
+      <div class="category-card">
+        <div class="badge ${c.deal}">${getOfferLabel(c.deal)}</div>
+        <img src="${c.img}" class="w-full h-40 object-cover rounded mb-3" alt="${c.name}">
+        <h4 class="font-semibold text-lg mb-1">${c.name}</h4>
+        <p class="text-green-400 font-bold text-sm mb-2">${c.discount}% OFF</p>
+        <button onclick="alert('Shop ${c.name} Deals!')" class="px-4 py-2 rounded-full bg-gradient-to-r from-pink-500 to-orange-500 text-black font-semibold text-xs">
+          Shop Now
+        </button>
+      </div>
+    `;
+  });
+}
+
+// ==================== FILTER FUNCTIONS ====================
+function filterProducts(category, element) {
+  currentCategory = category;
+  
+  document.querySelectorAll('.category-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  if (element) element.classList.add('active');
+  
+  const searchInput = document.getElementById('searchInput');
+  const keyword = searchInput ? searchInput.value.toLowerCase() : '';
+  
+  let filtered = allProducts.filter(p => 
+    (category === "all" || p.cat === category) &&
+    (keyword === '' || p.name.toLowerCase().includes(keyword))
+  );
+  
+  renderAllProducts(filtered);
+}
+
+// ==================== SEARCH FUNCTION ====================
+function setupSearch() {
+  const searchInput = document.getElementById("searchInput");
+  if (searchInput) {
+    searchInput.addEventListener("keyup", function() {
+      const keyword = this.value.toLowerCase();
+      let filtered = allProducts.filter(p => 
+        (currentCategory === "all" || p.cat === currentCategory) &&
+        p.name.toLowerCase().includes(keyword)
+      );
+      renderAllProducts(filtered);
+    });
+  }
+}
+
+// ==================== SORT FUNCTION ====================
+function setupSort() {
+  const sortSelect = document.getElementById("sortSelect");
+  if (sortSelect) {
+    sortSelect.addEventListener("change", function() {
+      let filtered = [...allProducts];
+      
+      if (currentCategory !== "all") {
+        filtered = filtered.filter(p => p.cat === currentCategory);
+      }
+      
+      switch(this.value) {
+        case "low":
+          filtered.sort((a, b) => a.price - b.price);
+          break;
+        case "high":
+          filtered.sort((a, b) => b.price - a.price);
+          break;
+        case "rating":
+          filtered.sort((a, b) => b.rating - a.rating);
+          break;
+      }
+      
+      renderAllProducts(filtered);
+    });
+  }
+}
+
+// ==================== CART FUNCTIONS ====================
+function addToCart(id) {
+  const product = allProducts.find(p => p.id === id) || featuredProducts.find(p => p.id === id);
+  if (!product) return;
+  
+  const existing = cart.find(p => p.id === id);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({...product, qty: 1});
+  }
+  updateCart();
+}
+
+function updateCart() {
+  const countEl = document.getElementById("cart-count");
+  const itemsEl = document.getElementById("cartItems");
+  const totalEl = document.getElementById("cartTotal");
+  
+  if (countEl) countEl.innerText = cart.reduce((sum, item) => sum + item.qty, 0);
+  
+  if (itemsEl) {
+    let total = 0;
+    itemsEl.innerHTML = "";
+    
+    cart.forEach((item, index) => {
+      total += item.price * item.qty;
+      itemsEl.innerHTML += `
+        <li class="border-b border-white/20 pb-2">
+          <div class="flex justify-between">
+            <span>${item.name}</span>
+            <span>$${item.price * item.qty}</span>
+          </div>
+          <div class="flex mt-2 space-x-2">
+            <button onclick="changeQty(${index}, -1)" class="px-2 bg-white/20 rounded">-</button>
+            <span>${item.qty}</span>
+            <button onclick="changeQty(${index}, 1)" class="px-2 bg-white/20 rounded">+</button>
+          </div>
+        </li>
+      `;
+    });
+    
+    if (totalEl) totalEl.innerText = total;
+  }
+}
+
+function changeQty(index, change) {
+  cart[index].qty += change;
+  if (cart[index].qty <= 0) cart.splice(index, 1);
+  updateCart();
+}
+
+function openCart() {
+  const drawer = document.getElementById("cartDrawer");
+  if (drawer) drawer.classList.remove("translate-x-full");
+}
+
+function closeCart() {
+  const drawer = document.getElementById("cartDrawer");
+  if (drawer) drawer.classList.add("translate-x-full");
+}
+
+// ==================== ANIMATIONS ====================
+function animateValue(id, end, duration) {
+  const obj = document.getElementById(id);
+  if (!obj) return;
+  
+  let start = 0;
+  let increment = end / (duration / 50);
+  let current = start;
+  
+  const timer = setInterval(function() {
+    current += increment;
+    obj.innerHTML = Math.floor(current) + (id === 'orders' ? '/7' : '+');
+    if (current >= end) {
+      obj.innerHTML = end + (id === 'orders' ? '/7' : '+');
+      clearInterval(timer);
+    }
+  }, 50);
+}
+
+function setupTiltEffect() {
+  const card = document.getElementById("heroCard");
+  if (!card) return;
+  
+  card.addEventListener("mousemove", (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = (y - centerY) / 20;
+    const rotateY = (centerX - x) / 20;
+    card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+  });
+
+  card.addEventListener("mouseleave", () => {
+    card.style.transform = "rotateX(0) rotateY(0) scale(1)";
+  });
+}
+
+// ==================== INITIALIZATION ====================
+document.addEventListener('DOMContentLoaded', function() {
+  renderFeaturedProducts();
+  renderAllProducts(allProducts);
+  renderBeautyProducts(beautyProducts);
+  renderTopCategories(topCategories);
+  
+  setupSearch();
+  setupSort();
+  setupTiltEffect();
+  
+  animateValue("users", 12500, 2000);
+  animateValue("products-count", 850, 2000);
+  animateValue("orders", 24, 2000);
+  
+  window.addToCart = addToCart;
+  window.changeQty = changeQty;
+  window.openCart = openCart;
+  window.closeCart = closeCart;
+  window.filterProducts = filterProducts;
+  window.toggleSidebar = toggleSidebar;
+  window.toggleMobileSidebar = toggleMobileSidebar;
+});
+</script>
+</body>
+</html>
